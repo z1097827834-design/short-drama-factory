@@ -75,6 +75,25 @@
 
 ---
 
+## 安装 Skill
+
+本仓库根目录即 Skill 本体（`SKILL.md` 在根，`name: short-drama-factory`）。一键安装到 Claude Code / Agent 的 skills 目录：
+
+```bash
+# 命令按 Windows 写 python；macOS / Linux 用 python3
+
+# 安装到用户级 ~/.claude/skills/short-drama-factory（所有项目可用，默认）
+python scripts/install_skill.py
+
+# 安装到当前项目 ./.claude/skills/short-drama-factory（仅本仓库内可用）
+python scripts/install_skill.py --project
+
+# 仅校验 SKILL.md frontmatter 与引用文件，不安装
+python scripts/install_skill.py --check-only
+```
+
+安装器会校验 `SKILL.md` frontmatter（`name` 与目录名一致、`description` 非空）、复制 `SKILL.md` + `references/` + `scripts/` + `templates/` 等并自动跑一遍 6 引擎自检。安装后用 `/立项大纲`、`/写剧本 第N集`、`/剧本医生`、`/终检` 等触发词调用（完整触发表见 `SKILL.md`）。改完仓库根文件后重跑安装器即可同步到安装目录。
+
 ## 快速开始
 
 ```bash
